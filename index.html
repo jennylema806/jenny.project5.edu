@@ -1,47 +1,431 @@
 <!doctype html>
 <html>
-  <head>
-    <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
-    <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.5/aframe/build/aframe-ar.js"></script>
-  </head>
-  <body style="margin: 0px; overflow: hidden;">
-    <a-scene embedded arjs="patternRatio: 0.90;">
-      
-      <!-- Your custom marker -->
-      <a-marker type="pattern" url="assets/pattern-darker-icon-sketches-01.patt">
-        
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
-        <a-entity position="0 0.5 0"
-                  animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
-          
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
-          <a-entity rotation="-90 0 0">
-            
-            <!-- Main Text -->
-            <a-text value="jennychannnn" 
-                    align="center" 
-                    color="#00FF88" 
-                    scale="2 2 2"
-                    side="double">
-            </a-text>
+<head>
+  <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.5/aframe/build/aframe-ar.js"></script>
+</head>
 
-            <!-- Shadow Text Layer for 3D depth -->
-            <a-text value="jennychannnn" 
-                    align="center" 
-                    color="#003311" 
-                    position="0 0 -0.05"
-                    scale="2 2 2"
-                    side="double">
-            </a-text>
+<body style="margin:0; overflow:hidden;">
 
-          </a-entity>
-          
-        </a-entity>
+<a-scene embedded arjs="patternRatio: 0.90;">
 
-      </a-marker>
+  <!-- ================================= -->
+  <!-- 1. DRIVING A CAR -->
+  <!-- ================================= -->
 
-      <a-entity camera></a-entity>
-    </a-scene>
-  </body>
+  <a-marker type="pattern" url="assets/icon1.patt">
+
+    <a-entity position="0 0.5 0">
+
+      <!-- Car body -->
+      <a-box position="0 0.35 0"
+             width="1.6" height="0.4" depth="0.8"
+             color="#FF5577"></a-box>
+
+      <!-- Car roof -->
+      <a-box position="0 0.7 0"
+             width="0.9" height="0.4" depth="0.7"
+             color="#FF88AA"></a-box>
+
+      <!-- Windows -->
+      <a-box position="0 0.72 0.36"
+             width="0.35" height="0.25" depth="0.02"
+             color="#AEEFFF"></a-box>
+
+      <a-box position="0 0.72 -0.36"
+             width="0.35" height="0.25" depth="0.02"
+             color="#AEEFFF"></a-box>
+
+      <!-- Wheels -->
+      <a-cylinder position="-0.5 0.12 0.43"
+                  radius="0.22" height="0.12"
+                  rotation="90 0 0" color="#222222"></a-cylinder>
+
+      <a-cylinder position="0.5 0.12 0.43"
+                  radius="0.22" height="0.12"
+                  rotation="90 0 0" color="#222222"></a-cylinder>
+
+      <a-cylinder position="-0.5 0.12 -0.43"
+                  radius="0.22" height="0.12"
+                  rotation="90 0 0" color="#222222"></a-cylinder>
+
+      <a-cylinder position="0.5 0.12 -0.43"
+                  radius="0.22" height="0.12"
+                  rotation="90 0 0" color="#222222"></a-cylinder>
+
+      <!-- Headlights -->
+      <a-sphere position="0.82 0.4 0.2"
+                radius="0.1" color="#FFFF99"></a-sphere>
+      <a-sphere position="0.82 0.4 -0.2"
+                radius="0.1" color="#FFFF99"></a-sphere>
+
+      <!-- Road -->
+      <a-box position="0 -0.12 0"
+             width="2.5" height="0.05" depth="1.2"
+             color="#555555"></a-box>
+
+      <a-text value="NEW JOURNEYS"
+              position="0 1.25 0"
+              align="center"
+              color="#FFFFFF"
+              scale="0.7 0.7 0.7"></a-text>
+
+      <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 12000; easing: linear"></a-entity>
+
+    </a-entity>
+  </a-marker>
+
+
+  <!-- ================================= -->
+  <!-- 2. DOG -->
+  <!-- ================================= -->
+
+  <a-marker type="pattern" url="assets/icon2.patt">
+
+    <a-entity position="0 0.5 0">
+
+      <!-- Dog body -->
+      <a-sphere position="0 0.4 0"
+                radius="0.38"
+                scale="1.4 0.9 0.9"
+                color="#E8C99B"></a-sphere>
+
+      <!-- Head -->
+      <a-sphere position="0 0.85 0"
+                radius="0.34"
+                color="#F2D7B5"></a-sphere>
+
+      <!-- Ears -->
+      <a-sphere position="-0.28 1.02 0"
+                radius="0.16"
+                scale="0.7 1.5 0.7"
+                color="#A87955"></a-sphere>
+
+      <a-sphere position="0.28 1.02 0"
+                radius="0.16"
+                scale="0.7 1.5 0.7"
+                color="#A87955"></a-sphere>
+
+      <!-- Eyes -->
+      <a-sphere position="-0.13 0.9 0.29"
+                radius="0.045" color="#222222"></a-sphere>
+
+      <a-sphere position="0.13 0.9 0.29"
+                radius="0.045" color="#222222"></a-sphere>
+
+      <!-- Nose -->
+      <a-sphere position="0 0.77 0.34"
+                radius="0.07" color="#333333"></a-sphere>
+
+      <!-- Legs -->
+      <a-cylinder position="-0.3 0.12 0.2"
+                  radius="0.09" height="0.35"
+                  color="#E8C99B"></a-cylinder>
+
+      <a-cylinder position="0.3 0.12 0.2"
+                  radius="0.09" height="0.35"
+                  color="#E8C99B"></a-cylinder>
+
+      <a-cylinder position="-0.3 0.12 -0.2"
+                  radius="0.09" height="0.35"
+                  color="#E8C99B"></a-cylinder>
+
+      <a-cylinder position="0.3 0.12 -0.2"
+                  radius="0.09" height="0.35"
+                  color="#E8C99B"></a-cylinder>
+
+      <!-- Tail -->
+      <a-sphere position="0.48 0.65 0"
+                radius="0.13" color="#E8C99B"
+                animation="property: rotation; to: 0 0 35; dir: alternate; loop: true; dur: 400"></a-sphere>
+
+      <a-text value="MY LITTLE COMPANION"
+              position="0 1.45 0"
+              align="center"
+              color="#FFFFFF"
+              scale="0.55 0.55 0.55"></a-text>
+
+      <!-- Floating heart -->
+      <a-sphere position="0 1.65 0"
+                radius="0.12"
+                color="#FF6688"
+                animation="property: position; to: 0 1.8 0; dir: alternate; loop: true; dur: 1000"></a-sphere>
+
+    </a-entity>
+  </a-marker>
+
+
+  <!-- ================================= -->
+  <!-- 3. FAMILY HUG -->
+  <!-- ================================= -->
+
+  <a-marker type="pattern" url="assets/icon3.patt">
+
+    <a-entity position="0 0.5 0">
+
+      <!-- Mother -->
+      <a-cylinder position="-0.42 0.45 0"
+                  radius="0.18" height="0.65"
+                  color="#E9A0A9"></a-cylinder>
+
+      <a-sphere position="-0.42 0.95 0"
+                radius="0.22" color="#D99A72"></a-sphere>
+
+      <!-- Mother hair -->
+      <a-sphere position="-0.42 1.08 -0.04"
+                radius="0.23" color="#49312D"></a-sphere>
+
+      <!-- Father -->
+      <a-cylinder position="0.42 0.45 0"
+                  radius="0.18" height="0.65"
+                  color="#77A8D8"></a-cylinder>
+
+      <a-sphere position="0.42 0.95 0"
+                radius="0.22" color="#C88B68"></a-sphere>
+
+      <!-- Father hair -->
+      <a-sphere position="0.42 1.08 0"
+                radius="0.23" color="#3B2924"></a-sphere>
+
+      <!-- Child -->
+      <a-cylinder position="0 0.28 0.18"
+                  radius="0.13" height="0.4"
+                  color="#F4CF63"></a-cylinder>
+
+      <a-sphere position="0 0.65 0.18"
+                radius="0.17" color="#DDA47C"></a-sphere>
+
+      <!-- Arms embracing child -->
+      <a-cylinder position="-0.18 0.58 0.2"
+                  rotation="0 0 -55"
+                  radius="0.06" height="0.6"
+                  color="#E9A0A9"></a-cylinder>
+
+      <a-cylinder position="0.18 0.58 0.2"
+                  rotation="0 0 55"
+                  radius="0.06" height="0.6"
+                  color="#77A8D8"></a-cylinder>
+
+      <a-text value="HOME IS LOVE"
+              position="0 1.5 0"
+              align="center"
+              color="#FFFFFF"
+              scale="0.7 0.7 0.7"></a-text>
+
+      <!-- Floating heart -->
+      <a-sphere position="0 1.8 0"
+                radius="0.13"
+                color="#FF6688"
+                animation="property: position; to: 0 1.95 0; dir: alternate; loop: true; dur: 1200"></a-sphere>
+
+    </a-entity>
+  </a-marker>
+
+
+  <!-- ================================= -->
+  <!-- 4. GRADUATION -->
+  <!-- ================================= -->
+
+  <a-marker type="pattern" url="assets/icon4.patt">
+
+    <a-entity position="0 0.5 0">
+
+      <!-- Graduate body -->
+      <a-cylinder position="0 0.45 0"
+                  radius="0.3" height="0.8"
+                  color="#24243A"></a-cylinder>
+
+      <!-- Head -->
+      <a-sphere position="0 1 0"
+                radius="0.24"
+                color="#D9A078"></a-sphere>
+
+      <!-- Graduation cap -->
+      <a-box position="0 1.3 0"
+             width="0.7" height="0.08" depth="0.7"
+             color="#191927"></a-box>
+
+      <a-box position="0 1.36 0"
+             width="0.4" height="0.06" depth="0.4"
+             color="#191927"></a-box>
+
+      <!-- Tassel -->
+      <a-cylinder position="0.32 1.18 0"
+                  radius="0.015" height="0.25"
+                  color="#F4D35E"></a-cylinder>
+
+      <!-- Diploma -->
+      <a-cylinder position="0.45 0.5 0.25"
+                  radius="0.1" height="0.4"
+                  rotation="0 0 90"
+                  color="#FFF1D0"></a-cylinder>
+
+      <!-- Stars -->
+      <a-sphere position="-0.65 1.3 0"
+                radius="0.09" color="#FFD966"></a-sphere>
+
+      <a-sphere position="0.65 1.5 0"
+                radius="0.09" color="#FFD966"></a-sphere>
+
+      <a-text value="A NEW CHAPTER"
+              position="0 1.8 0"
+              align="center"
+              color="#FFFFFF"
+              scale="0.65 0.65 0.65"></a-text>
+
+      <a-text value="GRADUATION"
+              position="0 -0.05 0"
+              align="center"
+              color="#FFD966"
+              scale="0.65 0.65 0.65"></a-text>
+
+    </a-entity>
+  </a-marker>
+
+
+  <!-- ================================= -->
+  <!-- 5. ART SCHOOL + COMPUTER SCIENCE -->
+  <!-- ================================= -->
+
+  <a-marker type="pattern" url="assets/icon5.patt">
+
+    <a-entity position="0 0.5 0">
+
+      <!-- Art canvas -->
+      <a-box position="-0.48 0.75 0"
+             width="0.7" height="0.85" depth="0.08"
+             color="#F4E7D1"></a-box>
+
+      <!-- Colorful canvas details -->
+      <a-sphere position="-0.62 0.9 0.06"
+                radius="0.17" color="#F28C8C"></a-sphere>
+
+      <a-sphere position="-0.35 0.7 0.06"
+                radius="0.18" color="#86B7A4"></a-sphere>
+
+      <a-sphere position="-0.52 0.52 0.06"
+                radius="0.12" color="#E8B95A"></a-sphere>
+
+      <!-- Paint brush -->
+      <a-cylinder position="-0.8 0.65 0.15"
+                  rotation="0 0 -30"
+                  radius="0.025" height="0.65"
+                  color="#8B5E3C"></a-cylinder>
+
+      <!-- Laptop -->
+      <a-box position="0.48 0.55 0"
+             width="0.9" height="0.55" depth="0.06"
+             color="#A7B5C8"
+             rotation="-10 0 0"></a-box>
+
+      <a-box position="0.48 0.57 0.05"
+             width="0.78" height="0.42" depth="0.02"
+             color="#263A57"
+             rotation="-10 0 0"></a-box>
+
+      <!-- Laptop screen code -->
+      <a-text value="</>"
+              position="0.48 0.57 0.07"
+              align="center"
+              color="#72F1B8"
+              scale="0.9 0.9 0.9"></a-text>
+
+      <!-- Laptop base -->
+      <a-box position="0.48 0.25 0.15"
+             width="1" height="0.06" depth="0.55"
+             color="#A7B5C8"></a-box>
+
+      <!-- Floating stars -->
+      <a-sphere position="-0.7 1.45 0"
+                radius="0.08" color="#FFD166"></a-sphere>
+
+      <a-sphere position="0.75 1.3 0"
+                radius="0.08" color="#FF8FAB"></a-sphere>
+
+      <a-text value="CREATE + CODE"
+              position="0 1.7 0"
+              align="center"
+              color="#FFFFFF"
+              scale="0.7 0.7 0.7"></a-text>
+
+      <a-text value="MY FUTURE"
+              position="0 -0.05 0"
+              align="center"
+              color="#FFD166"
+              scale="0.6 0.6 0.6"></a-text>
+
+    </a-entity>
+  </a-marker>
+
+
+  <!-- ================================= -->
+  <!-- 6. MAKING FRIENDS -->
+  <!-- ================================= -->
+
+  <a-marker type="pattern" url="assets/icon6.patt">
+
+    <a-entity position="0 0.5 0">
+
+      <!-- Friend 1 -->
+      <a-cylinder position="-0.55 0.4 0"
+                  radius="0.18" height="0.65"
+                  color="#F28C8C"></a-cylinder>
+
+      <a-sphere position="-0.55 0.9 0"
+                radius="0.21" color="#DDA47C"></a-sphere>
+
+      <!-- Friend 2 -->
+      <a-cylinder position="0 0.4 0"
+                  radius="0.18" height="0.65"
+                  color="#85B7D9"></a-cylinder>
+
+      <a-sphere position="0 0.9 0"
+                radius="0.21" color="#C68D65"></a-sphere>
+
+      <!-- Friend 3 -->
+      <a-cylinder position="0.55 0.4 0"
+                  radius="0.18" height="0.65"
+                  color="#A6CFA5"></a-cylinder>
+
+      <a-sphere position="0.55 0.9 0"
+                radius="0.21" color="#E2B58F"></a-sphere>
+
+      <!-- Arms -->
+      <a-cylinder position="-0.28 0.55 0"
+                  rotation="0 0 -65"
+                  radius="0.06" height="0.45"
+                  color="#F28C8C"></a-cylinder>
+
+      <a-cylinder position="0.28 0.55 0"
+                  rotation="0 0 65"
+                  radius="0.06" height="0.45"
+                  color="#85B7D9"></a-cylinder>
+
+      <!-- Floating heart -->
+      <a-sphere position="0 1.35 0"
+                radius="0.15"
+                color="#FF6688"
+                animation="property: position; to: 0 1.55 0; dir: alternate; loop: true; dur: 1000"></a-sphere>
+
+      <a-text value="NEW CONNECTIONS"
+              position="0 1.8 0"
+              align="center"
+              color="#FFFFFF"
+              scale="0.65 0.65 0.65"></a-text>
+
+      <a-text value="FRIENDSHIP"
+              position="0 -0.05 0"
+              align="center"
+              color="#FFD166"
+              scale="0.7 0.7 0.7"></a-text>
+
+    </a-entity>
+  </a-marker>
+
+
+  <!-- CAMERA -->
+  <a-entity camera></a-entity>
+
+</a-scene>
+</body>
 </html>
