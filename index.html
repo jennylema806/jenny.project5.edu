@@ -2,105 +2,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Story AR</title>
+  <title>My Stories AR</title>
 
-<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-<script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+  <!-- Stable A-Frame and AR.js versions -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.7/aframe/build/aframe-ar.js"></script>
 
-<style>
-  * {
-    box-sizing: border-box;
-  }
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-  body {
-    margin: 0;
-    overflow: hidden;
-    font-family: Arial, sans-serif;
-  }
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: transparent;
+    }
 
-  #message {
-    position: fixed;
-    top: 20px;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    color: white;
-    z-index: 10;
-    font-size: 16px;
-    text-shadow: 0 2px 5px black;
-  }
+    a-scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
 
-  #popup {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0.7);
-    width: min(75vw, 320px);
-    padding: 28px 20px;
-    background: #f4e9d8;
-    border: 2px solid #333;
-    border-radius: 18px;
-    text-align: center;
-    z-index: 20;
-    opacity: 0;
-    pointer-events: none;
-  }
+    #message {
+      position: fixed;
+      top: 25px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-size: 15px;
+      z-index: 10;
+      text-shadow: 0 2px 5px black;
+      pointer-events: none;
+    }
 
-  #popup.show {
-    animation: popIn 0.45s ease forwards;
-  }
+    #popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(78vw, 320px);
+      padding: 28px 20px;
+      border: 2px solid #333;
+      border-radius: 18px;
+      text-align: center;
+      z-index: 20;
 
-  #popup.hide {
-    animation: popOut 0.25s ease forwards;
-  }
-
-  #popup h2 {
-    font-size: 20px;
-    letter-spacing: 3px;
-    color: #333;
-    margin: 0 0 15px;
-  }
-
-  #popup .character {
-    font-size: 76px;
-    margin: 10px 0;
-  }
-
-  #popup p {
-    color: #444;
-    font-size: 14px;
-  }
-
-  @keyframes popIn {
-    0% {
       opacity: 0;
-      transform: translate(-50%, -45%) scale(0.7);
-    }
-    70% {
-      opacity: 1;
-      transform: translate(-50%, -52%) scale(1.05);
-    }
-    100% {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-    }
-  }
+      visibility: hidden;
+      pointer-events: none;
 
-  @keyframes popOut {
-    to {
-      opacity: 0;
-      transform: translate(-50%, -55%) scale(0.85);
+      transform: translate(-50%, -50%) scale(0.7);
     }
-  }
-</style>
+
+    #popup.show {
+      visibility: visible;
+      animation: popIn 0.4s ease forwards;
+    }
+
+    #popup.hide {
+      visibility: visible;
+      animation: popOut 0.25s ease forwards;
+    }
+
+    #popup h2 {
+      font-size: 21px;
+      letter-spacing: 3px;
+      color: #333;
+      margin: 0 0 15px;
+    }
+
+    #popup .character {
+      font-size: 76px;
+      margin: 12px 0;
+    }
+
+    #popup p {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -45%) scale(0.7);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    @keyframes popOut {
+      from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      to {
+        opacity: 0;
+        transform: translate(-50%, -55%) scale(0.8);
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div id="message">Scan a story marker</div>
+<div id="message">Starting camera...</div>
 
 <div id="popup">
   <h2 id="title"></h2>
@@ -111,23 +128,44 @@
 <a-scene
   embedded
   vr-mode-ui="enabled: false"
-  renderer="alpha: true; antialias: true"
+  renderer="antialias: true; alpha: true;"
   arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;"
 >
 
-  <a-marker id="marker1" type="pattern" url="./icon1.patt"></a-marker>
-  <a-marker id="marker2" type="pattern" url="./icon2.patt"></a-marker>
-  <a-marker id="marker3" type="pattern" url="./icon3.patt"></a-marker>
-  <a-marker id="marker4" type="pattern" url="./icon4.patt"></a-marker>
-  <a-marker id="marker5" type="pattern" url="./icon5.patt"></a-marker>
-  <a-marker id="marker6" type="pattern" url="./icon6.patt"></a-marker>
+  <!-- MARKERS: Keep your original pattern files -->
+
+  <a-marker id="marker1"
+    type="pattern" url="./icon1.patt">
+  </a-marker>
+
+  <a-marker id="marker2"
+    type="pattern" url="./icon2.patt">
+  </a-marker>
+
+  <a-marker id="marker3"
+    type="pattern" url="./icon3.patt">
+  </a-marker>
+
+  <a-marker id="marker4"
+    type="pattern" url="./icon4.patt">
+  </a-marker>
+
+  <a-marker id="marker5"
+    type="pattern" url="./icon5.patt">
+  </a-marker>
+
+  <a-marker id="marker6"
+    type="pattern" url="./icon6.patt">
+  </a-marker>
 
   <a-entity camera></a-entity>
 
 </a-scene>
 
 <script>
+
 const stories = {
+
   marker1: {
     title: "A JOURNEY",
     character: "🚗",
@@ -169,6 +207,7 @@ const stories = {
     description: "The people who make life meaningful.",
     color: "#F0E5E7"
   }
+
 };
 
 const popup = document.getElementById("popup");
@@ -177,19 +216,26 @@ const character = document.getElementById("character");
 const description = document.getElementById("description");
 const message = document.getElementById("message");
 
-let activeMarker = null;
+let activeMarkers = new Set();
+let currentStory = null;
 
 function showStory(id) {
+
+  if (!stories[id]) return;
+
+  activeMarkers.add(id);
+
+  if (currentStory === id) return;
+
+  currentStory = id;
+
   const story = stories[id];
-
-  if (!story || activeMarker === id) return;
-
-  activeMarker = id;
 
   title.textContent = story.title;
   character.textContent = story.character;
   description.textContent = story.description;
-  popup.style.background = story.color;
+
+  popup.style.backgroundColor = story.color;
 
   popup.classList.remove("hide");
   popup.classList.remove("show");
@@ -197,33 +243,53 @@ function showStory(id) {
   void popup.offsetWidth;
 
   popup.classList.add("show");
+
   message.textContent = "Story discovered!";
 }
 
-function hideStory() {
-  if (!activeMarker) return;
+function hideStory(id) {
 
-  activeMarker = null;
+  activeMarkers.delete(id);
+
+  if (currentStory !== id) return;
+
+  const remaining = Array.from(activeMarkers);
+
+  if (remaining.length > 0) {
+    showStory(remaining[remaining.length - 1]);
+    return;
+  }
+
+  currentStory = null;
 
   popup.classList.remove("show");
   popup.classList.add("hide");
 
-  message.textContent = "Scan a story marker";
+  message.textContent = "Scan another story marker";
 }
 
-Object.keys(stories).forEach(id => {
-  const marker = document.getElementById(id);
+const scene = document.querySelector("a-scene");
 
-  marker.addEventListener("markerFound", () => {
-    showStory(id);
+scene.addEventListener("loaded", () => {
+
+  Object.keys(stories).forEach(id => {
+
+    const marker = document.getElementById(id);
+
+    marker.addEventListener("markerFound", () => {
+      showStory(id);
+    });
+
+    marker.addEventListener("markerLost", () => {
+      hideStory(id);
+    });
+
   });
 
-  marker.addEventListener("markerLost", () => {
-    if (activeMarker === id) {
-      hideStory();
-    }
-  });
+  message.textContent = "Point your camera at a story marker";
+
 });
+
 </script>
 
 </body>
