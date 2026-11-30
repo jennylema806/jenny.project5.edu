@@ -2,181 +2,229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Story AR</title>
+<title>Story AR</title>
 
-  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+<script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
 
-  <style>
-    body {
-      margin: 0;
-      overflow: hidden;
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  #message {
+    position: fixed;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: white;
+    z-index: 10;
+    font-size: 16px;
+    text-shadow: 0 2px 5px black;
+  }
+
+  #popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    width: min(75vw, 320px);
+    padding: 28px 20px;
+    background: #f4e9d8;
+    border: 2px solid #333;
+    border-radius: 18px;
+    text-align: center;
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #popup.show {
+    animation: popIn 0.45s ease forwards;
+  }
+
+  #popup.hide {
+    animation: popOut 0.25s ease forwards;
+  }
+
+  #popup h2 {
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: #333;
+    margin: 0 0 15px;
+  }
+
+  #popup .character {
+    font-size: 76px;
+    margin: 10px 0;
+  }
+
+  #popup p {
+    color: #444;
+    font-size: 14px;
+  }
+
+  @keyframes popIn {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -45%) scale(0.7);
     }
-
-    #message {
-      position: fixed;
-      top: 20px;
-      width: 100%;
-      text-align: center;
-      color: white;
-      font-family: Arial, sans-serif;
-      z-index: 10;
-      text-shadow: 0 2px 5px black;
+    70% {
+      opacity: 1;
+      transform: translate(-50%, -52%) scale(1.05);
     }
-  </style>
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  @keyframes popOut {
+    to {
+      opacity: 0;
+      transform: translate(-50%, -55%) scale(0.85);
+    }
+  }
+</style>
 </head>
 
 <body>
 
 <div id="message">Scan a story marker</div>
 
+<div id="popup">
+  <h2 id="title"></h2>
+  <div class="character" id="character"></div>
+  <p id="description"></p>
+</div>
+
 <a-scene
   embedded
   vr-mode-ui="enabled: false"
-  renderer="antialias: true; alpha: true"
+  renderer="alpha: true; antialias: true"
   arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;"
 >
 
-  <!-- STORY 1: CAR -->
-  <a-marker type="pattern" url="./icon1.patt">
-    <a-entity position="0 0.5 0"
-      look-at="[camera]">
-
-      <a-plane
-        width="1.2"
-        height="1.2"
-        position="0 0 0"
-        color="#F4E9D8">
-      </a-plane>
-
-      <a-text value="A JOURNEY"
-        position="0 0.35 0.01"
-        align="center"
-        color="#333333"
-        width="3">
-      </a-text>
-
-      <a-text value="🚗"
-        position="0 -0.1 0.02"
-        align="center"
-        width="5">
-      </a-text>
-    </a-entity>
-  </a-marker>
-
-  <!-- STORY 2: PANCHO -->
-  <a-marker type="pattern" url="./icon2.patt">
-    <a-entity position="0 0.5 0"
-      look-at="[camera]">
-
-      <a-plane width="1.2" height="1.2"
-        color="#F2E5D5"></a-plane>
-
-      <a-text value="PANCHO"
-        position="0 0.35 0.01"
-        align="center"
-        color="#333333"
-        width="3"></a-text>
-
-      <a-text value="🐶"
-        position="0 -0.1 0.02"
-        align="center"
-        width="5"></a-text>
-    </a-entity>
-  </a-marker>
-
-  <!-- STORY 3: FAMILY -->
-  <a-marker type="pattern" url="./icon3.patt">
-    <a-entity position="0 0.5 0"
-      look-at="[camera]">
-
-      <a-plane width="1.2" height="1.2"
-        color="#F3E5DC"></a-plane>
-
-      <a-text value="FAMILY"
-        position="0 0.35 0.01"
-        align="center"
-        color="#333333"
-        width="3"></a-text>
-
-      <a-text value="❤️"
-        position="0 -0.1 0.02"
-        align="center"
-        width="5"></a-text>
-    </a-entity>
-  </a-marker>
-
-  <!-- STORY 4: GRADUATION -->
-  <a-marker type="pattern" url="./icon4.patt">
-    <a-entity position="0 0.5 0"
-      look-at="[camera]">
-
-      <a-plane width="1.2" height="1.2"
-        color="#E8E8DD"></a-plane>
-
-      <a-text value="GROWTH"
-        position="0 0.35 0.01"
-        align="center"
-        color="#333333"
-        width="3"></a-text>
-
-      <a-text value="🎓"
-        position="0 -0.1 0.02"
-        align="center"
-        width="5"></a-text>
-    </a-entity>
-  </a-marker>
-
-  <!-- STORY 5: ART + COMPUTER SCIENCE -->
-  <a-marker type="pattern" url="./icon5.patt">
-    <a-entity position="0 0.5 0"
-      look-at="[camera]">
-
-      <a-plane width="1.2" height="1.2"
-        color="#E8E2F0"></a-plane>
-
-      <a-text value="CREATIVITY"
-        position="0 0.35 0.01"
-        align="center"
-        color="#333333"
-        width="3"></a-text>
-
-      <a-text value="ART + CODE"
-        position="0 -0.1 0.02"
-        align="center"
-        color="#333333"
-        width="3"></a-text>
-    </a-entity>
-  </a-marker>
-
-  <!-- STORY 6: FRIENDSHIP -->
-  <a-marker type="pattern" url="./icon6.patt">
-    <a-entity position="0 0.5 0"
-      look-at="[camera]">
-
-      <a-plane width="1.2" height="1.2"
-        color="#F0E5E7"></a-plane>
-
-      <a-text value="CONNECTION"
-        position="0 0.35 0.01"
-        align="center"
-        color="#333333"
-        width="3"></a-text>
-
-      <a-text value="LOVE + FRIENDSHIP"
-        position="0 -0.1 0.02"
-        align="center"
-        color="#D16B83"
-        width="2.5"></a-text>
-    </a-entity>
-  </a-marker>
+  <a-marker id="marker1" type="pattern" url="./icon1.patt"></a-marker>
+  <a-marker id="marker2" type="pattern" url="./icon2.patt"></a-marker>
+  <a-marker id="marker3" type="pattern" url="./icon3.patt"></a-marker>
+  <a-marker id="marker4" type="pattern" url="./icon4.patt"></a-marker>
+  <a-marker id="marker5" type="pattern" url="./icon5.patt"></a-marker>
+  <a-marker id="marker6" type="pattern" url="./icon6.patt"></a-marker>
 
   <a-entity camera></a-entity>
 
 </a-scene>
+
+<script>
+const stories = {
+  marker1: {
+    title: "A JOURNEY",
+    character: "🚗",
+    description: "Every journey begins somewhere.",
+    color: "#F4E9D8"
+  },
+
+  marker2: {
+    title: "PANCHO",
+    character: "🐶",
+    description: "A little companion who changed everything.",
+    color: "#F2E5D5"
+  },
+
+  marker3: {
+    title: "FAMILY",
+    character: "❤️",
+    description: "A love that helped shape my story.",
+    color: "#F3E5DC"
+  },
+
+  marker4: {
+    title: "GROWTH",
+    character: "🎓",
+    description: "Every challenge became part of the journey.",
+    color: "#E8E8DD"
+  },
+
+  marker5: {
+    title: "CREATIVITY",
+    character: "✏️",
+    description: "Where art meets technology.",
+    color: "#E8E2F0"
+  },
+
+  marker6: {
+    title: "CONNECTION",
+    character: "♡",
+    description: "The people who make life meaningful.",
+    color: "#F0E5E7"
+  }
+};
+
+const popup = document.getElementById("popup");
+const title = document.getElementById("title");
+const character = document.getElementById("character");
+const description = document.getElementById("description");
+const message = document.getElementById("message");
+
+let activeMarker = null;
+
+function showStory(id) {
+  const story = stories[id];
+
+  if (!story || activeMarker === id) return;
+
+  activeMarker = id;
+
+  title.textContent = story.title;
+  character.textContent = story.character;
+  description.textContent = story.description;
+  popup.style.background = story.color;
+
+  popup.classList.remove("hide");
+  popup.classList.remove("show");
+
+  void popup.offsetWidth;
+
+  popup.classList.add("show");
+  message.textContent = "Story discovered!";
+}
+
+function hideStory() {
+  if (!activeMarker) return;
+
+  activeMarker = null;
+
+  popup.classList.remove("show");
+  popup.classList.add("hide");
+
+  message.textContent = "Scan a story marker";
+}
+
+Object.keys(stories).forEach(id => {
+  const marker = document.getElementById(id);
+
+  marker.addEventListener("markerFound", () => {
+    showStory(id);
+  });
+
+  marker.addEventListener("markerLost", () => {
+    if (activeMarker === id) {
+      hideStory();
+    }
+  });
+});
+</script>
 
 </body>
 </html>
