@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -54,79 +55,128 @@
 
 
 <!-- ================================= -->
-<!-- MARKER 2: MY FIRST DOG -->
+<!-- MARKER 2: MY FIRST DOG - UPDATED -->
 <!-- ================================= -->
 
-<a-marker type="pattern" url="assets/icon2.patt">
+<a-marker
+  type="pattern"
+  url="assets/icon2.patt"
+  smooth="true"
+  smoothCount="8"
+  smoothTolerance="0.01"
+  smoothThreshold="3"
+>
 
-  <a-entity position="0 0.5 0">
+  <a-entity position="0 0.65 0" scale="2 2 2">
     <a-entity rotation="-90 0 0">
 
-      <!-- Body -->
-      <a-sphere position="0 0 0.12" radius="0.25" scale="1.4 0.85 0.75" color="#F0D8B9"></a-sphere>
+      <a-entity rotation="0 -25 0" position="0 -0.05 0.18">
 
-      <!-- Head -->
-      <a-sphere position="0.25 0.18 0.16" radius="0.19" color="#F5E2C8"></a-sphere>
+        <!-- Puppy body -->
+        <a-sphere
+          position="0 -0.02 -0.12"
+          radius="1"
+          scale="0.23 0.22 0.39"
+          color="#DDB17C"
+          segments-width="20"
+          segments-height="14">
+        </a-sphere>
 
-      <!-- Ears -->
-      <a-sphere position="0.12 0.31 0.13" radius="0.09" scale="0.65 1.5 0.6" color="#9B735D"></a-sphere>
-      <a-sphere position="0.38 0.31 0.13" radius="0.09" scale="0.65 1.5 0.6" color="#9B735D"></a-sphere>
+        <!-- Chest -->
+        <a-sphere
+          position="0 0.04 0.13"
+          radius="1"
+          scale="0.21 0.25 0.21"
+          color="#F0D8B9"
+          segments-width="20"
+          segments-height="14">
+        </a-sphere>
 
-      <!-- Eyes -->
-      <a-sphere position="0.18 0.23 0.32" radius="0.025" color="#29201D"></a-sphere>
-      <a-sphere position="0.31 0.23 0.32" radius="0.025" color="#29201D"></a-sphere>
+        <!-- Back left leg -->
+        <a-sphere position="-0.15 -0.22 -0.34" radius="1" scale="0.075 0.19 0.085" color="#DDB17C" segments-width="20" segments-height="14"></a-sphere>
+        <a-sphere position="-0.15 -0.36 -0.305" radius="1" scale="0.09 0.065 0.12" color="#F5E2C8" segments-width="20" segments-height="14"></a-sphere>
 
-      <!-- Nose and mouth -->
-      <a-sphere position="0.25 0.10 0.34" radius="0.035" color="#333333"></a-sphere>
-      <a-sphere position="0.25 0.055 0.32" radius="0.035" color="#B77C79"></a-sphere>
+        <!-- Front left leg -->
+        <a-sphere position="-0.15 -0.22 0.13" radius="1" scale="0.075 0.19 0.085" color="#DDB17C" segments-width="20" segments-height="14"></a-sphere>
+        <a-sphere position="-0.15 -0.36 0.165" radius="1" scale="0.09 0.065 0.12" color="#F5E2C8" segments-width="20" segments-height="14"></a-sphere>
 
-      <!-- Legs -->
-      <a-cylinder position="-0.16 -0.17 0.08" radius="0.045" height="0.20" color="#E8D1B5"></a-cylinder>
-      <a-cylinder position="0.12 -0.17 0.08" radius="0.045" height="0.20" color="#E8D1B5"></a-cylinder>
-      <a-cylinder position="0.25 -0.08 0.08" radius="0.045" height="0.20" color="#E8D1B5"></a-cylinder>
+        <!-- Back right leg -->
+        <a-sphere position="0.15 -0.22 -0.34" radius="1" scale="0.075 0.19 0.085" color="#DDB17C" segments-width="20" segments-height="14"></a-sphere>
+        <a-sphere position="0.15 -0.36 -0.305" radius="1" scale="0.09 0.065 0.12" color="#F5E2C8" segments-width="20" segments-height="14"></a-sphere>
 
-      <!-- Tail and collar -->
-      <a-torus position="-0.34 0.12 0.14" radius="0.09" radius-tubular="0.035" color="#E8D1B5"></a-torus>
-      <a-torus position="0.20 0.12 0.23" radius="0.12" radius-tubular="0.018" color="#E88D9B"></a-torus>
+        <!-- Front right leg -->
+        <a-sphere position="0.15 -0.22 0.13" radius="1" scale="0.075 0.19 0.085" color="#DDB17C" segments-width="20" segments-height="14"></a-sphere>
+        <a-sphere position="0.15 -0.36 0.165" radius="1" scale="0.09 0.065 0.12" color="#F5E2C8" segments-width="20" segments-height="14"></a-sphere>
 
-      <!-- Heart -->
-      <!-- Decorative Sphere (pushed slightly back so it doesn't crowd the text) -->
-<a-sphere 
-  position="0.30 0.38 0.04" 
-  radius="0.09" 
-  color="#E88D9B">
-</a-sphere>
+        <!-- Rounded puppy head -->
+        <a-sphere
+          position="0 0.29 0.19"
+          radius="1"
+          scale="0.245 0.23 0.22"
+          color="#EBC99D"
+          segments-width="20"
+          segments-height="14">
+        </a-sphere>
 
-<!-- High-Contrast Backing Panel -->
-<a-plane 
-  position="0 0.48 0.07" 
-  width="1.35" 
-  height="0.22" 
-  color="#FFF5F7" 
-  material="shader: flat; side: double">
-</a-plane>
+        <!-- Floppy ears -->
+        <a-sphere position="-0.225 0.22 0.16" radius="1" scale="0.085 0.21 0.12" color="#A8794D" segments-width="20" segments-height="14"></a-sphere>
+        <a-sphere position="0.225 0.22 0.16" radius="1" scale="0.085 0.21 0.12" color="#A8794D" segments-width="20" segments-height="14"></a-sphere>
 
-<!-- Subtle Drop Shadow Layer -->
-<a-text 
-  value="Moments in life with my dog" 
-  position="0.005 0.475 0.075" 
-  align="center" 
-  color="#D4A3AE" 
-  font="exo2bold"
-  scale="0.35 0.35 0.35" 
-  side="double">
-</a-text>
+        <!-- Left eye -->
+        <a-sphere position="-0.1 0.33 0.379" radius="1" scale="0.035 0.043 0.025" color="#30251F" segments-width="20" segments-height="14"></a-sphere>
+        <a-sphere position="-0.108 0.345 0.399" radius="1" scale="0.009 0.009 0.006" color="#FFFFFF" segments-width="20" segments-height="14"></a-sphere>
 
-<!-- Main Foreground Text -->
-<a-text 
-  value="Moments in life with my dog" 
-  position="0 0.48 0.08" 
-  align="center" 
-  color="#4A2530" 
-  font="exo2bold"
-  scale="0.35 0.35 0.35" 
-  side="double">
-</a-text>
+        <!-- Right eye -->
+        <a-sphere position="0.1 0.33 0.379" radius="1" scale="0.035 0.043 0.025" color="#30251F" segments-width="20" segments-height="14"></a-sphere>
+        <a-sphere position="0.092 0.345 0.399" radius="1" scale="0.009 0.009 0.006" color="#FFFFFF" segments-width="20" segments-height="14"></a-sphere>
+
+        <!-- Puppy snout -->
+        <a-sphere position="0 0.22 0.39" radius="1" scale="0.145 0.105 0.13" color="#F5E2C8" segments-width="20" segments-height="14"></a-sphere>
+
+        <!-- Black nose -->
+        <a-sphere position="0 0.255 0.505" radius="1" scale="0.066 0.042 0.035" color="#30251F" segments-width="20" segments-height="14"></a-sphere>
+
+        <!-- Pink tongue -->
+        <a-sphere position="0 0.145 0.475" radius="1" scale="0.045 0.045 0.025" color="#D98C91" segments-width="20" segments-height="14"></a-sphere>
+
+        <!-- Pink collar -->
+        <a-torus
+          position="0 0.095 0.14"
+          rotation="90 0 0"
+          radius="0.175"
+          radius-tubular="0.025"
+          color="#E88D9B">
+        </a-torus>
+
+        <!-- Golden collar tag -->
+        <a-sphere position="0 0.015 0.32" radius="1" scale="0.04 0.045 0.018" color="#E5BF66" segments-width="20" segments-height="14"></a-sphere>
+
+        <!-- Puppy tail -->
+        <a-entity position="0 0.08 -0.45" rotation="-40 0 0">
+          <a-sphere position="0 0.14 0" radius="1" scale="0.065 0.21 0.065" color="#DDB17C" segments-width="20" segments-height="14"></a-sphere>
+        </a-entity>
+
+      </a-entity>
+
+      <!-- Text background -->
+      <a-plane
+        position="0 0.68 0.08"
+        width="1.35"
+        height="0.23"
+        material="shader: flat; color: #FFF5F7; side: double">
+      </a-plane>
+
+      <!-- Clear text without overlapping layers -->
+      <a-text
+        value="Moments in life with my dog"
+        position="0 0.68 0.10"
+        align="center"
+        color="#4A2530"
+        font="exo2bold"
+        width="1.22"
+        wrap-count="30"
+        side="double">
+      </a-text>
 
     </a-entity>
   </a-entity>
@@ -299,7 +349,10 @@
 </a-marker>
 
 
+<!-- ================================= -->
 <!-- CAMERA -->
+<!-- ================================= -->
+
 <a-entity camera></a-entity>
 
 </a-scene>
